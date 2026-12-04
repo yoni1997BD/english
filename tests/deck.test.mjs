@@ -16,36 +16,108 @@ const { Again, Hard, Good } = deck.Rating;
 
 // ---- content ----
 const APPROVED = [
-  ["I see where you're coming from", "אני מבין מאיפה אתה מגיע"],
-  ["You have a point", "יש משהו במה שאתה אומר"],
-  ["That's a fair point", "זאת נקודה לגיטימית"],
-  ["I couldn't agree more", "אני מסכים איתך לחלוטין"],
-  ["I wouldn't go that far", "לא הייתי מרחיק לכת עד כדי כך"],
-  ["That's one way to look at it", "זו דרך אחת להסתכל על זה"],
-  ["As far as I'm concerned", "מבחינתי"],
-  ["Now that you mention it", "עכשיו כשאתה מזכיר את זה"],
-  ["I beg to differ", "אני דווקא לא מסכים"],
-  ["I wouldn't necessarily say that", "לא בהכרח הייתי אומר את זה"],
+  ["I see where you're coming from", "אני מבין את נקודת המבט שלך / אני מבין למה אתה חושב כך."],
+  ["You have a point", "יש משהו במה שאתה אומר / יש צדק בדבריך."],
+  ["That's a fair point", "זו נקודה מוצדקת / זה טיעון הגיוני / יש משהו במה שאתה אומר."],
+  ["I couldn't agree more", "אני מסכים איתך לחלוטין / אני לא יכול להסכים יותר מזה."],
+  ["I wouldn't go that far", "לא הייתי מרחיק לכת עד כדי כך / לא הייתי מגזים עד כדי כך."],
+  ["That's one way to look at it", "זו דרך אחת להסתכל על זה / זו נקודת מבט אפשרית."],
+  ["As far as I'm concerned", "מבחינתי / בכל הנוגע אליי / לדעתי."],
+  ["Now that you mention it", "עכשיו כשאתה מזכיר את זה / כשאתה אומר את זה, אני נזכר."],
+  ["I wouldn't necessarily say that", "לא בהכרח הייתי אומר את זה / אני לא בטוח שהייתי מנסח זאת כך."],
+  ["That makes sense", "זה הגיוני / עכשיו אני מבין."],
+  ["Fair enough", "מקובל / מובן / זו עמדה סבירה."],
+  ["I figured as much", "תיארתי לעצמי / זה מה שחשבתי שיקרה."],
+  ["I thought so", "ככה חשבתי / בדיוק כפי שחשבתי."],
+  ["Tell me about it", "לגמרי / אני מכיר את זה טוב מדי / אין לך מושג עד כמה אני מזדהה."],
+  ["Go figure", "לך תבין / מוזר, נכון?"],
+  ["You don't say!", "באמת?! / מה אתה אומר! / נו, באמת! (בטון ציני)."],
+  ["I wouldn't be surprised", "זה לא יפתיע אותי / לא הייתי מתפלא."],
+  ["So much for that", "אז הלכה התוכנית הזאת / טוב, כנראה שזה כבר לא יקרה."],
+  ["I didn't see that coming", "לא צפיתי שזה יקרה / זה תפס אותי בהפתעה."],
+  ["What I'm getting at is...", "מה שאני מנסה לומר זה... / הנקודה שאני מנסה להגיע אליה היא..."],
+  ["The way I see it...", "כפי שאני רואה את הדברים... / מנקודת המבט שלי..."],
+  ["Don't get me wrong", "שלא תבין אותי לא נכון / שלא תהיה אי־הבנה."],
+  ["Let me put it this way", "תן לי לנסח את זה ככה / אנסה להסביר את זה בצורה אחרת."],
+  ["That's beside the point", "זה לא העניין / זה לא רלוונטי לנקודה המרכזית."],
+  ["That's not what I meant", "לא לזה התכוונתי / זו לא הייתה הכוונה שלי."],
+  ["What it comes down to is...", "בסופו של דבר, העניין הוא... / מה שקובע בסוף הוא..."],
+  ["If anything...", "אם כבר, אז דווקא... / אם יש שינוי, הוא דווקא בכיוון ההפוך."],
+  ["For what it's worth...", "אם זה עוזר... / אם יש לזה ערך כלשהו... / רק אשתף את דעתי."],
+  ["Just so we're clear", "רק כדי שיהיה ברור / רק כדי לוודא שאנחנו מבינים אותו הדבר."],
+  ["As far as I know", "עד כמה שאני יודע / לפי מה שידוע לי."],
+  ["I wouldn't count on it", "לא הייתי בונה על זה / לא הייתי מסתמך על כך."],
+  ["I wouldn't rule it out", "לא הייתי פוסל את האפשרות / זה עדיין יכול לקרות."],
+  ["It's hard to tell", "קשה לדעת / קשה לקבוע."],
+  ["Your guess is as good as mine", "אין לי יותר מושג ממך / אני יכול רק לנחש בדיוק כמוך."],
+  ["I have mixed feelings about it", "יש לי רגשות מעורבים לגבי זה / אני רואה בזה גם יתרונות וגם חסרונות."],
+  ["I wouldn't put it past him", "לא אתפלא אם הוא יעשה דבר כזה / זה בהחלט מתאים לו."],
+  ["It remains to be seen", "נותר לראות מה יקרה / עוד מוקדם לדעת."],
+  ["I wouldn't read too much into it", "לא הייתי מייחס לזה יותר מדי משמעות / לא הייתי מסיק מזה יותר מדי."],
+  ["For all I know", "יכול להיות ש... / אין לי דרך לדעת, וייתכן אפילו ש..."],
+  ["I take it that...", "אני מניח ש... / אם הבנתי נכון, אז..."],
+  ["It just so happens that...", "במקרה יצא ש... / מסתבר שבדיוק..."],
+  ["Come to think of it", "עכשיו כשאני חושב על זה / בעצם, כשאני חושב על זה שוב."],
+  ["That's easier said than done", "קל יותר לומר מאשר לעשות / זה יותר קל בדיבורים מאשר במעשים."],
+  ["It is what it is", "זה המצב / אין מה לעשות, צריך לקבל את זה."],
+  ["I'm all for it", "אני לגמרי בעד / אני תומך בזה לחלוטין."],
+  ["Whatever works for you", "מה שנוח לך / מה שמתאים לך."],
+  ["No hard feelings", "בלי כעסים / בלי טינה / אין בינינו משקעים."],
+  ["I can live with that", "אני יכול לקבל את זה / אני יכול להסתדר עם זה."],
+  ["I wouldn't know where to begin", "לא הייתי יודע מאיפה להתחיל / אין לי מושג איפה הייתי מתחיל."],
+  ["To say the least", "בלשון המעטה / וזה עוד ניסוח עדין."],
+  ["Not necessarily", "לא בהכרח / זה לא חייב להיות כך."],
+  ["To some extent", "במידה מסוימת / עד גבול מסוים."],
+  ["Having said that", "עם זאת / למרות מה שאמרתי עכשיו."],
+  ["For the most part", "לרוב / ברוב המקרים / באופן כללי, עם כמה יוצאים מן הכלל."],
+  ["It's not like...", "זה לא כאילו... / הרי זה לא ש..."],
+  ["I can't help but wonder", "אני לא יכול שלא לתהות / אני לא מפסיק לשאול את עצמי."],
+  ["That being said", "עם זאת / למרות זאת / אחרי כל מה שנאמר."],
+  ["It's one thing to say it, and another to do it", "דבר אחד לומר משהו, ודבר אחר לעשות אותו / יש פער בין דיבורים למעשים."],
 ];
 
-test("content: the 10 approved expressions and meanings, unique permanent ids, complete entries", () => {
-  assert.deepEqual(EXPRESSIONS.map((e) => [e.en, e.he]), APPROVED);
-  assert.equal(new Set(EXPRESSIONS.map((e) => e.id)).size, EXPRESSIONS.length);
-  for (const e of EXPRESSIONS) {
-    assert.match(e.id, /^exp-\d{4}$/);
+const ACTIVE = EXPRESSIONS.filter((e) => !e.retired);
+const CATS = Object.keys((await import("../content.js")).CATEGORIES);
+
+test("content: the 58 approved expressions and meanings (english_conversation_cards.md), complete entries", () => {
+  assert.deepEqual(ACTIVE.map((e) => [e.en, e.he]), APPROVED);
+  for (const e of ACTIVE) {
+    assert.ok(CATS.includes(e.category), e.id);
     assert.ok(Number.isInteger(e.rev) && e.rev >= 1, e.id);
-    assert.equal(e.examples.length, 2, e.id);
-    for (const x of [...e.examples, e.situation.response]) assert.ok(x.en && x.he, e.id);
-    assert.ok(e.situation.he, e.id);
-    assert.ok(e.examples.every((x) => deck.check("situation", x.en, e) === "contains"), `${e.id}: every example uses the expression`);
+    assert.ok(e.use && e.example.en && e.example.he && e.situation.he && e.situation.response.en && e.situation.response.he, e.id);
+    assert.equal(e.examples, undefined, `${e.id}: one example only`);
+    // The source's example for "Not necessarily" says "doesn't necessarily", which is fine as an example.
+    if (e.en !== "Not necessarily") assert.equal(deck.check("situation", e.example.en, e), "contains", `${e.id}: the example uses the expression`);
     assert.equal(deck.check("situation", e.situation.response.en, e), "contains", `${e.id}: the reply uses the expression`);
+    const prompt = ` ${e.he} ${e.hint ?? ""} `.toLowerCase();
+    assert.ok(!prompt.includes(e.en.replace(/\.\.\.$/, "").toLowerCase()), `${e.id}: the recall prompt doesn't show the answer`);
+    assert.ok(!/[a-z]{3,}/i.test(e.hint ?? ""), `${e.id}: the hint has no English`);
   }
-  assert.equal(deck.cardsOf(EXPRESSIONS).length, 30);
+  assert.equal(deck.cardsOf(EXPRESSIONS).length, 58 * 3);
+  for (const [name, list] of Object.entries(Object.groupBy(ACTIVE, (e) => e.category))) assert.ok(list.length >= 9, name);
 });
 
-test("audio: 40 clips, one file each, and sw.js caches exactly those plus every app file", () => {
-  const clips = EXPRESSIONS.filter((e) => !e.retired).flatMap(deck.clipsOf);
-  assert.equal(clips.length, 40);
+test("ids: kept for the 9 expressions that stayed (rev 2), retired I beg to differ, new ids never reuse it", () => {
+  assert.equal(new Set(EXPRESSIONS.map((e) => e.id)).size, EXPRESSIONS.length);
+  const kept = { "exp-0001": "I see where you're coming from", "exp-0002": "You have a point", "exp-0003": "That's a fair point",
+    "exp-0004": "I couldn't agree more", "exp-0005": "I wouldn't go that far", "exp-0006": "That's one way to look at it",
+    "exp-0007": "As far as I'm concerned", "exp-0008": "Now that you mention it", "exp-0010": "I wouldn't necessarily say that" };
+  for (const [id, en] of Object.entries(kept)) {
+    const e = EXPRESSIONS.find((x) => x.id === id);
+    assert.equal(e.en, en);
+    assert.equal(e.rev, 2, id);
+  }
+  const old = EXPRESSIONS.find((x) => x.id === "exp-0009");
+  assert.equal(old.en, "I beg to differ");
+  assert.equal(old.retired, true);
+  assert.ok(!deck.cardsOf(EXPRESSIONS).some((c) => c.expr.id === "exp-0009"));
+  const fresh = ACTIVE.filter((e) => !kept[e.id]).map((e) => +e.id.slice(4));
+  assert.deepEqual(fresh, Array.from({ length: 49 }, (_, i) => 11 + i));
+});
+
+test("audio: 3 clips per expression, one file each, and sw.js caches exactly those plus every app file", () => {
+  const clips = ACTIVE.flatMap(deck.clipsOf);
+  assert.equal(clips.length, 58 * 3);
   for (const c of clips) assert.ok(existsSync(new URL(c.path, ROOT)), `missing ${c.path}: run tools/make-audio.py`);
   const sw = read("sw.js");
   const audio = JSON.parse(sw.match(/const AUDIO = (\[[\s\S]*?\]);/)[1].replace(/,\s*\]$/, "]"));
@@ -67,6 +139,12 @@ test("recall check: ignores capitals, end punctuation, extra spaces and curly ap
     assert.equal(deck.check("recall", typed, e), "exact", typed);
   }
   for (const typed of ["I can't agree more", "couldn't agree more", "", "   "]) assert.equal(deck.check("recall", typed, e), "none", typed);
+  const long = EXPRESSIONS.find((x) => x.en.startsWith("It's one thing"));
+  assert.equal(deck.check("recall", "it's one thing to say it and another to do it", long), "exact", "inner punctuation ignored");
+  const open = EXPRESSIONS.find((x) => x.en === "What I'm getting at is...");
+  assert.equal(deck.check("recall", "What I'm getting at is", open), "exact", "the trailing ... isn't typed");
+  assert.equal(deck.check("recall", "can't help but wonder", EXPRESSIONS.find((x) => x.en === "I can't help but wonder")), "none");
+  assert.equal(deck.check("recall", "I cannot help but wonder", EXPRESSIONS.find((x) => x.en === "I can't help but wonder")), "exact");
 });
 
 test("situation check: the reply contains the expression as whole words", () => {

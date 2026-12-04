@@ -3,7 +3,7 @@ import { EXPRESSIONS, CONTENT_VERSION } from "./content.js";
 import * as deck from "./deck.js";
 import * as db from "./db.js";
 
-const VERSION = "1.0.0"; // keep equal to VERSION in sw.js (tests/deck.test.mjs checks)
+const VERSION = "1.1.0"; // keep equal to VERSION in sw.js (tests/deck.test.mjs checks)
 const VOICE = "Fenrir (Kokoro-82M am_fenrir)";
 const DAY = 86_400_000;
 const MODE_LABEL = { meaning: "הבנת ביטוי", recall: "שליפה פעילה", situation: "תרגול מצבים" };
@@ -75,7 +75,7 @@ function startCard(item) {
   const now = Date.now();
   S.card = { item, shownAt: now, hiddenMs: 0, hiddenSince: document.hidden ? now : 0, interrupted: false,
     revealed: false, revealedAt: 0, typed: "", match: "none", alsoValid: false,
-    audio: { expr: 0, ex1: 0, ex2: 0, resp: 0, beforeReveal: 0 } };
+    audio: { expr: 0, ex1: 0, resp: 0, beforeReveal: 0 } };
   for (const c of deck.clipsOf(item.expr)) load(c.path).catch(() => {});
 }
 document.addEventListener("visibilitychange", () => {
@@ -173,7 +173,7 @@ function answerForm(c, multiline) {
 
 function front(c) {
   const e = c.item.expr;
-  if (c.item.mode === "recall") return [he(e.he, "prompt"), answerForm(c, false)];
+  if (c.item.mode === "recall") return [he(e.he, "prompt"), e.hint ? he(`רמז: ${e.hint}`, "hint") : null, answerForm(c, false)];
   if (c.item.mode === "meaning") return [
     line(e, "expr", e.en, "prompt"),
     he("מה המשמעות?", "ask"),
@@ -184,7 +184,7 @@ function front(c) {
 
 function yourAnswer(c) {
   const badge = c.item.mode === "recall"
-    ? (c.match === "exact" ? ["ok", "✓ מדויק"] : ["no", "✗ שונה"])
+    ? (c.match === "exact" ? ["ok", "✓ מדויק"] : ["no", "○ שונה מהביטוי"])
     : (c.match === "contains" ? ["ok", "✓ הביטוי מופיע בתשובה"] : ["no", "○ הביטוי לא נמצא בתשובה"]);
   return h("div", { className: "yours" },
     h("span", { className: "label", textContent: "התשובה שלך" }),
@@ -194,18 +194,18 @@ function yourAnswer(c) {
 
 function back(c) {
   const e = c.item.expr;
-  const examples = h("div", { className: "examples" },
-    e.examples.map((x, i) => h("div", { className: "example" }, line(e, `ex${i + 1}`, x.en), he(x.he))));
   const alsoValid = c.typed && c.match === "none" && c.item.mode !== "meaning"
     ? h("label", { className: "also" }, h("input", { type: "checkbox", checked: c.alsoValid, onchange: (ev) => { c.alsoValid = ev.target.checked; } }), "התשובה שלי גם נכונה")
     : null;
   const parts = [];
-  if (c.item.mode === "recall") parts.push(he(e.he, "context"), yourAnswer(c), line(e, "expr", e.en, "target"));
-  else if (c.item.mode === "meaning") parts.push(line(e, "expr", e.en, "target"), he(e.he, "meaning"));
-  else parts.push(he(e.situation.he, "context"), yourAnswer(c),
-    h("p", { className: "label", textContent: "תגובה טבעית" }), line(e, "resp", e.situation.response.en, "target"), he(e.situation.response.he),
-    h("p", { className: "label", textContent: "הביטוי" }), line(e, "expr", e.en));
-  parts.push(h("hr"), examples, alsoValid, ratingBar(c));
+  if (c.item.mode === "recall") parts.push(yourAnswer(c));
+  if (c.item.mode === "situation") parts.push(he(e.situation.he, "context"), yourAnswer(c),
+    h("p", { className: "label", textContent: "תגובה טבעית" }), line(e, "resp", e.situation.response.en), he(e.situation.response.he), h("hr"));
+  // Same answer block in every mode: expression, meaning, when it's used, one example.
+  parts.push(line(e, "expr", e.en, "target"), he(e.he, "meaning"),
+    h("p", { className: "label", textContent: "מתי משתמשים" }), he(e.use, "use"),
+    h("p", { className: "label", textContent: "דוגמה" }), line(e, "ex1", e.example.en), he(e.example.he),
+    alsoValid, ratingBar(c));
   return parts;
 }
 

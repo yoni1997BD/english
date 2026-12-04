@@ -16,11 +16,10 @@ const MIN = 60_000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 export const cardsOf = (expressions) =>
   expressions.filter((e) => !e.retired).flatMap((e) => MODES.map((mode) => ({ id: `${e.id}:${mode}`, mode, expr: e })));
 
-/** The 4 clips of an expression. The file name carries rev, so changed text gets a new file (and a fresh cache). */
+/** The 3 clips of an expression. The file name carries rev, so changed text gets a new file (and a fresh cache). */
 export const clipsOf = (e) => [
   { key: "expr", text: e.en },
-  { key: "ex1", text: e.examples[0].en },
-  { key: "ex2", text: e.examples[1].en },
+  { key: "ex1", text: e.example.en },
   { key: "resp", text: e.situation.response.en },
 ].map((c) => ({ ...c, path: `audio/${e.id}.r${e.rev}.${c.key}.m4a` }));
 
@@ -132,7 +131,7 @@ export function intervalLabel(ms) {
   return `${(d / 365).toFixed(d < 3650 ? 1 : 0).replace(/\.0$/, "")} שנים`;
 }
 
-// ---- typed answers: string comparison only, never a model ----
+// ---- typed answers: string comparison only, never a model (capitals, punctuation, spaces, curly apostrophes ignored) ----
 export const normalize = (s) => (s ?? "")
   .toLowerCase()
   .replace(/[‘’ʼ`´]/g, "'")
@@ -147,7 +146,7 @@ const words = (s) => normalize(s).replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, 
 export function check(mode, typed, expr) {
   const targets = [expr.en, ...(expr.accept ?? [])];
   if (!normalize(typed)) return "none";
-  if (mode === "recall") return targets.some((t) => normalize(t) === normalize(typed)) ? "exact" : "none";
+  if (mode === "recall") return targets.some((t) => words(t) === words(typed)) ? "exact" : "none";
   const reply = ` ${words(typed)} `;
   return targets.some((t) => reply.includes(` ${words(t)} `)) ? "contains" : "none";
 }

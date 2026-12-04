@@ -6,11 +6,12 @@ Link: https://yoni1997bd.github.io/english/ (keep the account and repo names: th
 
 ## How it works
 
-- 10 expressions × 3 cards: **הבנת ביטוי** (English + audio → meaning), **שליפה פעילה** (Hebrew → type the English), **תרגול מצבים** (a situation → type a reply).
+- 58 expressions in 6 categories (source: `english_conversation_cards.md`), × 3 cards: **הבנת ביטוי** (English + audio → meaning), **שליפה פעילה** (Hebrew → type the English), **תרגול מצבים** (a situation → type a reply).
 - FSRS-6 (ts-fsrs, retention 0.9, one 10-minute step, fuzz off). Card states are never stored: they are rebuilt by replaying the review log.
 - Queue: due steps → due reviews (lowest predicted recall first) → up to 10 new cards a day (meaning → recall → situation, one mode unlocked per day) → a step due within 20 minutes. After one card of an expression is rated, its siblings wait until tomorrow. Days start at 04:00.
 - Typed answers are checked by string comparison only (capitals, end punctuation, spaces and curly apostrophes ignored; `accept` lists variants). Situations only check that the reply contains the expression.
-- Audio: 40 pre-generated clips, one voice for everything (Kokoro-82M **Fenrir**, `am_fenrir`), cached for offline use.
+- After the answer: the expression 🔊, its meaning, when it's used, and one example 🔊 with its translation. Recall cards whose meanings are close show a short Hebrew hint (`hint`).
+- Audio: 3 pre-generated clips per expression (174), one voice for everything (Kokoro-82M **Fenrir**, `am_fenrir`), cached for offline use.
 
 ## Files
 
@@ -21,7 +22,7 @@ Link: https://yoni1997bd.github.io/english/ (keep the account and repo names: th
 | `deck.js` | Pure logic: cards, clips, replay, queue, answer check, import parsing. |
 | `db.js` | IndexedDB `english-iphone-study` (`reviews`, `reports`, `meta`); the only persistence boundary. Never deletes. |
 | `sw.js` | Offline cache of every app and audio file. |
-| `audio/` | `exp-0001.r1.expr.m4a` = expression, `ex1`/`ex2` = examples, `resp` = situation reply. Made by `tools/make-audio.py`. |
+| `audio/` | `exp-0001.r2.expr.m4a` = expression, `ex1` = the example, `resp` = situation reply. Made by `tools/make-audio.py`. |
 | `vendor/fsrs.js` | ts-fsrs 6.0.0 + srs-kit 1.0.0 packed into one ES module (generated, licences inside). |
 | `tests/` | `fsrs.test.mjs` (reference values), `deck.test.mjs` (rules, content, audio, versions), `browser_check.py` (Edge). |
 | `tools/check-publish.mjs` | Privacy check, run before every push. |
@@ -38,7 +39,7 @@ python tests/browser_check.py    # Playwright + Edge: modes, audio, reload, offl
 
 ## Adding or changing an expression
 
-1. Edit `content.js` (new id `exp-0011`…, or `rev + 1` for a text change). Update the approved list in `tests/deck.test.mjs`.
+1. Edit `content.js` (next new id after the highest one, or `rev + 1` for a text change; never reuse a retired id such as `exp-0009`). Update the approved list in `tests/deck.test.mjs`.
 2. `%LOCALAPPDATA%\kokoro-tts\venv\Scripts\python tools\make-audio.py` makes only the missing clips, always with Fenrir, and rewrites the audio list in `sw.js`. Add `--prune` to delete clips of old revs. (Setup of the Kokoro folder is in the script's header.)
 3. Raise `VERSION` in `sw.js` and `app.js`, run the tests, then publish.
 

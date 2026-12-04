@@ -172,7 +172,7 @@ with sync_playwright() as p:
     page.reload()
     expect(page.locator(".top")).to_be_visible()
     check(page.locator(".card, .done").count() == 1, "offline reload shows the app")
-    ok = page.evaluate("async () => (await fetch('audio/exp-0007.r1.ex2.m4a')).ok")
+    ok = page.evaluate("async () => (await fetch('audio/exp-0059.r1.ex1.m4a')).ok")
     check(ok, "offline: audio served from the cache")
     page.get_by_role("button", name="תפריט").click()
     page.get_by_role("button", name="בדיקת עדכונים").click()
